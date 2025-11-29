@@ -1,0 +1,75 @@
+/* Document Transitions */
+.doc-enter {
+    animation: slideIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.doc-exit {
+    animation: slideOut 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(120%);
+        opacity: 0;
+    }
+}
+
+/* Player Decision Stamps */
+.player-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg) scale(2);
+    border: 5px solid;
+    padding: 10px 20px;
+    font-size: 3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+    animation: stampSmash 0.2s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+.stamp-approved {
+    color: var(--lumon-text);
+    border-color: var(--lumon-text);
+    text-shadow: 0 0 10px var(--lumon-text);
+    box-shadow: 0 0 20px var(--lumon-text), inset 0 0 20px var(--lumon-text);
+}
+
+.stamp-rejected {
+    color: var(--lumon-alert);
+    border-color: var(--lumon-alert);
+    text-shadow: 0 0 10px var(--lumon-alert);
+    box-shadow: 0 0 20px var(--lumon-alert), inset 0 0 20px var(--lumon-alert);
+}
+
+@keyframes stampSmash {
+    0% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(3);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+        opacity: 0.9;
+    }
+}

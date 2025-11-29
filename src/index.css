@@ -1,0 +1,145 @@
+:root {
+  --lumon-bg: #0a1a10;
+  --lumon-text: #66ff66;
+  --lumon-text-dim: #338833;
+  --lumon-highlight: #aaffaa;
+  --lumon-alert: #ff3333;
+  --scanline-color: rgba(0, 0, 0, 0.5);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: var(--lumon-text);
+  font-family: 'Courier New', Courier, monospace;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+button {
+  background: transparent;
+  border: 1px solid var(--lumon-text);
+  color: var(--lumon-text);
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  background: var(--lumon-text);
+  color: var(--lumon-bg);
+  box-shadow: 0 0 15px var(--lumon-text);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.full-screen {
+  width: 100%;
+  height: 100%;
+}
+
+.flex-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px var(--lumon-text), 0 0 20px var(--lumon-text);
+}
+
+.crt-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--lumon-bg);
+}
+
+/* Glitch Effects */
+.glitch-low {
+  animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+.glitch-high {
+  animation: glitch-anim-2 0.3s infinite linear alternate-reverse;
+  filter: hue-rotate(90deg);
+}
+
+@keyframes glitch-anim-1 {
+  0% {
+    transform: translate(0)
+  }
+
+  20% {
+    transform: translate(-2px, 2px)
+  }
+
+  40% {
+    transform: translate(-2px, -2px)
+  }
+
+  60% {
+    transform: translate(2px, 2px)
+  }
+
+  80% {
+    transform: translate(2px, -2px)
+  }
+
+  100% {
+    transform: translate(0)
+  }
+}
+
+@keyframes glitch-anim-2 {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: skew(0.5deg);
+  }
+
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: skew(0.3deg);
+  }
+
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: skew(0.1deg);
+  }
+
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: skew(0.6deg);
+  }
+
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: skew(0.2deg);
+  }
+
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: skew(0.8deg);
+  }
+}

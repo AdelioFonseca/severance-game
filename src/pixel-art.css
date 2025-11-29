@@ -1,0 +1,167 @@
+/* Pixel Art Utilities */
+
+/* Ensure sharp pixel rendering - no anti-aliasing */
+.pixel-art {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Pixel-perfect grid container */
+.pixel-grid {
+  display: grid;
+  image-rendering: pixelated;
+}
+
+/* Monochrome pixel art color palette */
+:root {
+  --pixel-bright: #00ff41;
+  --pixel-medium: #00cc33;
+  --pixel-dim: #008822;
+  --pixel-dark: #004411;
+  --pixel-black: #000a00;
+}
+
+/* Pixel art stamp styles */
+.pixel-stamp {
+  image-rendering: pixelated;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 
+    2px 2px 0 var(--pixel-black),
+    -1px -1px 0 var(--pixel-black),
+    1px -1px 0 var(--pixel-black),
+    -1px 1px 0 var(--pixel-black);
+}
+
+/* Pixel border effect */
+.pixel-border {
+  border-style: solid;
+  border-image: repeating-linear-gradient(
+    90deg,
+    var(--pixel-bright) 0px,
+    var(--pixel-bright) 2px,
+    transparent 2px,
+    transparent 4px
+  ) 2;
+}
+
+/* Pixelated box shadow for depth */
+.pixel-shadow {
+  box-shadow: 
+    2px 0 0 var(--pixel-dim),
+    0 2px 0 var(--pixel-dim),
+    2px 2px 0 var(--pixel-dim),
+    4px 4px 0 var(--pixel-dark);
+}
+
+/* Pixel art button style */
+.pixel-button {
+  image-rendering: pixelated;
+  border: 2px solid var(--pixel-bright);
+  background: var(--pixel-black);
+  color: var(--pixel-bright);
+  font-family: monospace;
+  font-weight: bold;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.1s;
+  position: relative;
+}
+
+.pixel-button:hover {
+  background: var(--pixel-dim);
+  box-shadow: 
+    2px 2px 0 var(--pixel-bright),
+    4px 4px 0 var(--pixel-medium);
+}
+
+.pixel-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.pixel-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Pixel art grid cell */
+.pixel-cell {
+  image-rendering: pixelated;
+  border: 1px solid var(--pixel-bright);
+  background: var(--pixel-black);
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: background 0.05s;
+}
+
+.pixel-cell:hover:not(.disabled) {
+  background: var(--pixel-dim);
+}
+
+.pixel-cell.active {
+  background: var(--pixel-bright);
+}
+
+.pixel-cell.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Scanline effect for pixel art elements */
+.pixel-scanlines {
+  position: relative;
+}
+
+.pixel-scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Pixel art text */
+.pixel-text {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+  image-rendering: pixelated;
+  text-rendering: geometricPrecision;
+}
+
+/* Pixel art icon base */
+.pixel-icon {
+  display: inline-block;
+  image-rendering: pixelated;
+  width: 16px;
+  height: 16px;
+}
+
+/* Blinking pixel effect */
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.pixel-blink {
+  animation: pixel-blink 1s infinite;
+}
+
+/* Pixel art glow effect */
+.pixel-glow {
+  filter: drop-shadow(0 0 2px var(--pixel-bright))
+          drop-shadow(0 0 4px var(--pixel-medium));
+}
